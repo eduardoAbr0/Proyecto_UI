@@ -32,3 +32,68 @@ body{
     background-color: transparent !important;
 }
 
+#nav-link{
+    
+}
+
+<!-- ANIMACIONE HOVER-->
+#hover-underline {
+  color: #ffffff;
+  
+}
+
+.hover-underline::after,
+.hover-underline::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, #ff0000, #00ffff);
+  bottom: -5px;
+  left: 0;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s ease-out;
+}
+
+.hover-underline::before {
+  top: -5px;
+  transform-origin: left;
+}
+
+.hover-underline:hover::after,
+.hover-underline:hover::before {
+  transform: scaleX(1);
+}
+
+<!-- FIN ANIMACIONE HOVER-->
+
+.video-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1; /* Para que quede atrás */
+}
+
+.video-background video {
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  filter: brightness(0.4); /* Opcional, oscurece para leer mejor */
+}
+
+.contenido {
+  position: relative;
+  z-index: 1; /* Esto queda encima del video */
+  padding: 100px 20px;
+}
+
